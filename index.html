@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernix</title>
+<meta name="description" content="Cursos de programación explicados desde cero, con ejercicios que se resuelven en el navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --papel: #FBF7F0;
+  --papel-alto: #FFFFFF;
+  --papel-hund: #F2EDE3;
+  --tinta: #12182B;
+  --tinta-2: #3D4761;
+  --tinta-suave: #6B7590;
+  --linea: #E2DACB;
+  --linea-firme: #CFC5B2;
+  --valor: #0B7C8F;
+  --etiqueta: #C4761E;
+  --acento: #E63E7A;
+  --display: "Fraunces", Georgia, serif;
+  --cuerpo: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --sombra: 0 1px 2px rgba(18,24,43,.06), 0 4px 16px rgba(18,24,43,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #10141F;
+    --papel-alto: #171C2B;
+    --papel-hund: #0B0E17;
+    --tinta: #ECEAE4;
+    --tinta-2: #B4BACB;
+    --tinta-suave: #818AA3;
+    --linea: #262C3F;
+    --linea-firme: #39415A;
+    --valor: #4FC7D9;
+    --etiqueta: #E9A657;
+    --acento: #FF6E9F;
+    --sombra: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #10141F;
+  --papel-alto: #171C2B;
+  --papel-hund: #0B0E17;
+  --tinta: #ECEAE4;
+  --tinta-2: #B4BACB;
+  --tinta-suave: #818AA3;
+  --linea: #262C3F;
+  --linea-firme: #39415A;
+  --valor: #4FC7D9;
+  --etiqueta: #E9A657;
+  --acento: #FF6E9F;
+  --sombra: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--cuerpo);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.marco { max-width: 780px; margin: 0 auto; padding: 0 24px 90px; }
+
+header.cima {
+  padding: 76px 0 0;
+}
+
+.sello {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+  margin-bottom: 26px;
+}
+.sello .hebra {
+  width: 34px; height: 1.5px;
+  background: linear-gradient(90deg, var(--etiqueta), var(--valor));
+  border-radius: 2px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(44px, 9vw, 78px);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.035em;
+  margin: 0 0 20px;
+}
+
+.lema {
+  font-size: clamp(19px, 2.6vw, 23px);
+  line-height: 1.5;
+  color: var(--tinta-2);
+  max-width: 30em;
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.lema b { color: var(--tinta); font-weight: 600; }
+
+.detalle {
+  font-size: 16px;
+  color: var(--tinta-suave);
+  max-width: 32em;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -.016em;
+  margin: 70px 0 6px;
+}
+.sub-h2 { color: var(--tinta-suave); font-size: 15.5px; margin: 0 0 22px; }
+
+.rejilla { display: grid; gap: 14px; }
+
+.curso {
+  display: block;
+  padding: 24px 26px;
+  border: 1px solid var(--linea);
+  border-radius: 13px;
+  background: var(--papel-alto);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--sombra);
+  transition: border-color .14s, transform .14s;
+}
+.curso:hover { border-color: var(--acento); transform: translateY(-2px); }
+.curso:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+.curso-cima {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+.curso h3 {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.014em;
+  margin: 0;
+}
+.chapa {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--papel-hund);
+  color: var(--tinta-suave);
+  border: 1px solid var(--linea);
+}
+.chapa.viva { background: color-mix(in srgb, var(--acento) 13%, transparent); color: var(--acento); border-color: color-mix(in srgb, var(--acento) 32%, transparent); }
+
+.curso p { margin: 0 0 15px; color: var(--tinta-2); font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
+
+.datos {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--tinta-suave);
+  padding-top: 14px;
+  border-top: 1px solid var(--linea);
+}
+.datos b { color: var(--tinta-2); font-weight: 500; }
+
+.curso.pronto {
+  background: var(--papel-hund);
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+.curso.pronto:hover { border-color: var(--linea-firme); transform: none; }
+.curso.pronto h3 { color: var(--tinta-suave); }
+
+.idea {
+  margin: 30px 0 0;
+  padding: 22px 26px;
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--valor);
+  border-radius: 11px;
+  background: var(--papel-alto);
+}
+.idea .rotulo {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--valor);
+  margin-bottom: 9px;
+}
+.idea p { margin: 0 0 13px; font-size: 15.5px; line-height: 1.6; color: var(--tinta-2); }
+.idea p:last-child { margin-bottom: 0; }
+.idea code {
+  font-family: var(--mono);
+  font-size: .87em;
+  background: var(--papel-hund);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  padding: 1.5px 5px;
+}
+
+footer {
+  margin-top: 76px;
+  padding-top: 26px;
+  border-top: 1px solid var(--linea);
+  font-size: 14px;
+  color: var(--tinta-suave);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--tinta-2); text-decoration: none; border-bottom: 1px solid var(--linea-firme); }
+footer a:hover { color: var(--acento); border-color: var(--acento); }
+
+@media (max-width: 600px) {
+  header.cima { padding-top: 52px; }
+  .marco { padding: 0 20px 70px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="marco">
+
+  <header class="cima">
+    <div class="sello"><span class="hebra"></span> Aprender programación</div>
+    <h1>Lernix</h1>
+    <p class="lema">Cursos que empiezan por <b>entender qué pasa por dentro</b>, no por memorizar sintaxis.</p>
+    <p class="detalle">Cada lección explica un concepto en lenguaje llano y termina en ejercicios que se escriben y se corrigen aquí mismo, en el navegador. Sin instalar nada.</p>
+  </header>
+
+  <h2>Cursos</h2>
+  <p class="sub-h2">Lo que hay disponible ahora mismo.</p>
+
+  <div class="rejilla">
+
+    <a class="curso" href="javascript/">
+      <div class="curso-cima">
+        <h3>Fundamentos de JavaScript</h3>
+        <span class="chapa viva">Semana 1 · disponible</span>
+      </div>
+      <p>Variables, tipos de datos, igualdad y mutaciones — construyendo desde el principio un modelo mental de cómo JavaScript guarda y compara los valores.</p>
+      <div class="datos">
+        <span><b>12</b> lecciones</span>
+        <span><b>22</b> ejercicios</span>
+        <span><b>10</b> diagramas</span>
+        <span>desde cero</span>
+      </div>
+    </a>
+
+    <div class="curso pronto">
+      <div class="curso-cima">
+        <h3>Semana 2 en adelante</h3>
+        <span class="chapa">En preparación</span>
+      </div>
+      <p>Condicionales, bucles, funciones y arreglos, siguiendo la misma estructura.</p>
+    </div>
+
+  </div>
+
+  <h2>Cómo está pensado</h2>
+  <p class="sub-h2">Tres decisiones que atraviesan todo el material.</p>
+
+  <div class="idea">
+    <span class="rotulo">Primero el modelo mental</span>
+    <p>Casi todos los cursos empiezan enseñando a escribir código. Aquí se empieza enseñando a <em>ver</em> lo que el código hace por dentro: dónde viven los valores, qué es realmente una variable, qué significa que dos cosas sean «iguales».</p>
+    <p>La diferencia práctica es que con un buen modelo mental no memorizas la respuesta a cada caso raro — la deduces.</p>
+  </div>
+
+  <div class="idea">
+    <span class="rotulo">Se practica escribiendo</span>
+    <p>Los ejercicios no comparan tu texto con una solución guardada: <strong>ejecutan tu código de verdad</strong> y revisan el resultado. Si llegas por otro camino, también cuenta.</p>
+    <p>Y cuando algo falla, el mensaje dice qué pasó y cómo arreglarlo. No un «incorrecto» a secas.</p>
+  </div>
+
+  <div class="idea">
+    <span class="rotulo">Dos niveles a la vez</span>
+    <p>El cuerpo de cada lección está escrito para alguien que nunca ha programado. Los bloques <code>Para profundizar</code> guardan el detalle técnico fino, plegados, para cuando quieras ir más hondo.</p>
+    <p>Así el mismo material sirve para aprender la primera vez y para repasar después.</p>
+  </div>
+
+  <footer>
+    <span>Hecho por Miriamna</span>
+    <span><a href="https://github.com/miriamnasmm/lernix">Código en GitHub</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
